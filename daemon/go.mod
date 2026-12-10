@@ -12,7 +12,7 @@ require (
 	github.com/gorilla/websocket v1.5.3
 	golang.org/x/net v0.63.0
 	golang.org/x/term v0.48.0
-	google.golang.org/genai v1.79.1
+	google.golang.org/genai v1.80.0
 )
 
 require (
