@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	DefaultLiveModel        = "gemini-3.5-transcribe-live"
+	DefaultLiveModel        = "gemini-transcribe-live-1"
 	DefaultPostProcessModel = "gemini-3.5-flash-lite"
 	DefaultLiveLanguage     = "auto"
 	DefaultLiveMode         = "VERBATIM"

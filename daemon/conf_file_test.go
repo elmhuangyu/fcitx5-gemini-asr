@@ -189,7 +189,7 @@ func customConfig() Config {
 		PreeditMaxWidth:    40,
 	}
 	cfg.Connection = ConnectionConfig{Proxy: "http://127.0.0.1:8080", LiveWSURL: "wss://x.invalid/live", APIBaseURL: "https://x.invalid"}
-	cfg.LiveTranscribe = LiveTranscribeConfig{Model: "gemini-3.5-transcribe-live", Mode: "SMART", CustomVocabulary: []string{"Fcitx5", "Pipe Wire"}, VADSilenceMs: 0}
+	cfg.LiveTranscribe = LiveTranscribeConfig{Model: "gemini-transcribe-live-1", Mode: "SMART", CustomVocabulary: []string{"Fcitx5", "Pipe Wire"}, VADSilenceMs: 0}
 	cfg.PostProcess.Model = "gemini-3.5-flash/high"
 	cfg.PostProcess.Groups["refine_fix_typos"] = ActionGroup{Prefetch: false}
 	cfg.PostProcess.Groups["refine_casual"] = ActionGroup{Model: "gemini-3.5-flash"}

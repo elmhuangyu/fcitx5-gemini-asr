@@ -42,7 +42,7 @@ FCITX_CONFIG_ENUM_NAME_WITH_I18N(LiveMode, N_("VERBATIM"), N_("SMART"));
 FCITX_CONFIGURATION(
     LiveTranscriptionConfig,
     fcitx::Option<std::string> model{this, "Model", _("Live Model"),
-                                     "gemini-3.5-transcribe-live"};
+                                     "gemini-transcribe-live-1"};
     fcitx::Option<LiveMode, fcitx::NoConstrain<LiveMode>,
                   fcitx::DefaultMarshaller<LiveMode>, LiveModeI18NAnnotation>
         mode{this,

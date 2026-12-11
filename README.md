@@ -7,7 +7,7 @@ Real-time Linux voice input method built on **Fcitx5** and the **Gemini Live API
 ## Architecture
 
 - **Frontend (`addon/`)**: C++20 `fcitx::InputMethodEngineV2` plugin (`libgemini-voice.so`) communicating asynchronously over a Unix Domain Socket (`$XDG_RUNTIME_DIR/gemini-ime.sock`) using NDJSON and dispatching all UI updates to the Fcitx5 main loop via `EventDispatcher`.
-- **Backend & CLI (`daemon/`)**: Single Go binary (`gemini-voice-daemon` with CLI alias `gemini-voice`) that captures 16 kHz mono s16le PCM via PipeWire (`pw-record --raw`), streams audio over the Gemini Live API (`BidiGenerateContent`, defaulting to `gemini-3.5-transcribe-live` and configurable via the Fcitx5 config UI, `config set live.model` or `gemini-voice models --live`), relies on the Live API's server-side voice activity detection (`automaticActivityDetection`) to auto-stop on silence, uses the official `google.golang.org/genai` SDK, concurrently prefetches post-processing actions via `generateContent` (with per-action model overrides), hot-reloads the Fcitx5 addon config `gemini-voice.conf` via `fsnotify`, and provides an interactive TUI setup form, model routing, and `systemd-creds` credential management.
+- **Backend & CLI (`daemon/`)**: Single Go binary (`gemini-voice-daemon` with CLI alias `gemini-voice`) that captures 16 kHz mono s16le PCM via PipeWire (`pw-record --raw`), streams audio over the Gemini Live API (`BidiGenerateContent`, defaulting to `gemini-transcribe-live-1` and configurable via the Fcitx5 config UI, `config set live.model` or `gemini-voice models --live`), relies on the Live API's server-side voice activity detection (`automaticActivityDetection`) to auto-stop on silence, uses the official `google.golang.org/genai` SDK, concurrently prefetches post-processing actions via `generateContent` (with per-action model overrides), hot-reloads the Fcitx5 addon config `gemini-voice.conf` via `fsnotify`, and provides an interactive TUI setup form, model routing, and `systemd-creds` credential management.
 - **Systemd (`systemd/`)**: User service unit (`LoadCredentialEncrypted`).
 - **Configuration**: one file holds every non-secret setting, the Fcitx5 addon config `~/.config/fcitx5/conf/gemini-voice.conf` (editable in `fcitx5-configtool`, by hand, or with `gemini-voice config`). The addon consumes its UI keys and the daemon reads the rest from the same file. The API key is never stored there; it lives only in the `systemd-creds` encrypted credential `~/.config/gemini-voice/gemini_api_key.cred`.
 
@@ -101,7 +101,7 @@ gemini-voice models
 gemini-voice models --remote
 
 # Choose models for live ASR, default post-processing, and individual actions:
-gemini-voice models --live gemini-3.5-transcribe-live --default gemini-3.5-flash-lite --refine-formal gemini-4-hydrogen --as-prompt gemini-4-hydrogen
+gemini-voice models --live gemini-transcribe-live-1 --default gemini-3.5-flash-lite --refine-formal gemini-4-hydrogen --as-prompt gemini-4-hydrogen
 gemini-voice models --translate-all gemini-3.5-flash  # Model of the Translate group (every translate_<lang>)
 gemini-voice models --translate ja=gemini-3.5-flash/low --translate en=default  # Override or clear one translate_<lang> (Actions list; repeatable)
 gemini-voice config set model.refine_fix_typos gemini-3.5-flash-lite
@@ -181,7 +181,7 @@ Language=cmn-Hans-CN,en-US
 
 # Consumed by the daemon
 [LiveTranscription]
-Model=gemini-3.5-transcribe-live
+Model=gemini-transcribe-live-1
 Mode=SMART
 VadSilenceMs=1500
 

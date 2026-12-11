@@ -1034,7 +1034,7 @@ int main() {
                     rawCfg.setValueByPath("TranslateLanguages/0", "en");
                     rawCfg.setValueByPath("TranslateLanguages/1", "Pig Latin");
                     rawCfg.setValueByPath("LiveTranscription/Model",
-                                          "gemini-3.5-transcribe-live");
+                                          "gemini-transcribe-live-1");
                     rawCfg.setValueByPath("LiveTranscription/Mode", "SMART");
                     rawCfg.setValueByPath(
                         "LiveTranscription/CustomVocabulary/0", "Fcitx5");

@@ -17,7 +17,7 @@ fallback_env = "GEMINI_API_KEY"
 proxy = ""
 
 [live_transcribe]
-model = "gemini-3.5-transcribe-live"
+model = "gemini-transcribe-live-1"
 language = "auto"
 mode = "VERBATIM"
 vad_silence_ms = 1200
